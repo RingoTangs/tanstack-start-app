@@ -4,8 +4,7 @@ export function getContext() {
   const queryClient = new QueryClient({
     defaultOptions: {
       queries: {
-        // 30 秒内复用新鲜数据，减少 SSR 水合后的重复请求。
-        // 各功能模块可通过 queryOptions() 覆盖。
+        // Reuse fresh SSR data on hydration unless a query overrides this window.
         staleTime: 30_000,
       },
     },
@@ -15,3 +14,5 @@ export function getContext() {
     queryClient,
   }
 }
+
+export type RouterContext = ReturnType<typeof getContext>

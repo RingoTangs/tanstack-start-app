@@ -69,9 +69,9 @@ pnpm dev
 
 ## 数据获取
 
-`/query` 使用 GET Server Function 返回时间戳和请求 ID。加载器通过共享的 `queryOptions` 调用 `ensureQueryData`，组件通过 `useSuspenseQuery` 读取同一份缓存。路由集成负责将服务端数据水合到浏览器。每个 SSR 请求使用独立的 QueryClient。
+`/query` 使用 GET Server Function 返回时间戳和请求 ID。加载器通过共享的 `queryOptions` 调用 `queryClient.query`，组件通过 `useSuspenseQuery` 读取同一份缓存。路由集成负责将服务端数据水合到浏览器。每个 SSR 请求使用独立的 QueryClient。
 
-默认新鲜期为 30 秒。Refresh 立即重新获取数据。Invalidate cache 将缓存标记为过期，并重新获取活跃查询的数据。示例无需外部 API。
+Router 在用户表现出导航意图时预加载。Query 在 30 秒新鲜期内复用 SSR 或预加载的数据，不会定时轮询。缓存过期后，再次进入此路由会等待新数据。Refresh 立即重新获取数据。Invalidate cache 将缓存标记为过期，并重新获取活跃查询的数据。示例无需外部 API。
 
 ## 主题
 

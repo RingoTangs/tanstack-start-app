@@ -18,7 +18,7 @@ export function getRouter() {
     defaultPendingComponent: RouterPending,
     defaultPendingMs: 150,
     defaultPendingMinMs: 300,
-    defaultNotFoundComponent: () => <NotFound />,
+    defaultNotFoundComponent: NotFound,
     defaultErrorComponent: GeneralError,
   })
 

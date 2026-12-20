@@ -69,9 +69,9 @@ Both timing examples disable link preloading. Run development or build after cha
 
 ## Data fetching
 
-Open `/query` to see a GET Server Function return a timestamp and request ID. The loader calls `ensureQueryData` with shared `queryOptions`. The component reads the same cache via `useSuspenseQuery`. The router integration hydrates server data in the browser. Each SSR request gets its own QueryClient.
+Open `/query` to see a GET Server Function return a timestamp and request ID. The loader calls `queryClient.query` with shared `queryOptions`. The component reads the same cache via `useSuspenseQuery`. The router integration hydrates server data in the browser. Each SSR request gets its own QueryClient.
 
-The default freshness window is 30 seconds. Refresh refetches immediately. Invalidate cache marks the query stale and refetches active observers. Neither action requires an external API.
+Router preloads on navigation intent. Query reuses fresh data from SSR or preloading for 30 seconds without polling. Once stale, the next navigation to this route waits for fresh data. Refresh refetches immediately. Invalidate cache marks the query stale and refetches active observers. Neither action requires an external API.
 
 ## Theme
 

@@ -5,8 +5,11 @@ import { exampleOptions } from '@/queries/example'
 
 export const Route = createFileRoute('/query')({
   head: () => ({ meta: [{ title: 'TanStack Query' }] }),
-  loader: async ({ context }) => {
-    await context.queryClient.ensureQueryData(exampleOptions())
+  loader: {
+    staleReloadMode: 'blocking',
+    handler: async ({ context }) => {
+      await context.queryClient.query(exampleOptions())
+    },
   },
   component: QueryPage,
 })
@@ -23,8 +26,9 @@ function QueryPage() {
       <h1 className="text-3xl font-bold">TanStack Query</h1>
       <p>
         The loader primes the cache. Return within 30 seconds to reuse fresh
-        data. Refresh fetches immediately. Invalidating marks the query stale
-        and refetches it while this page is active.
+        data. After that, navigation waits for fresh data. Refresh fetches
+        immediately. Invalidating marks the query stale and refetches it while
+        this page is active.
       </p>
       <section className="bg-card border-border space-y-3 rounded-xl border p-6">
         <h2>{data.message}</h2>
