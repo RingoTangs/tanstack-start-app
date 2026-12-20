@@ -1,7 +1,7 @@
 import { useNavigate, useRouter } from '@tanstack/react-router'
 import { Button } from '@/components/ui/Button'
 
-export const NotFound: React.FC = () => {
+export function RouteNotFound() {
   const navigate = useNavigate()
   const { history } = useRouter()
   return (

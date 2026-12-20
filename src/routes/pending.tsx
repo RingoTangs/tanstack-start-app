@@ -7,10 +7,10 @@ export const Route = createFileRoute('/pending')({
     await new Promise<void>((resolve) => setTimeout(resolve, 2_000))
     return { message: 'The simulated task is complete.' }
   },
-  component: PendingPage,
+  component: PendingExamplePage,
 })
 
-function PendingPage() {
+function PendingExamplePage() {
   const { message } = Route.useLoaderData()
 
   return (

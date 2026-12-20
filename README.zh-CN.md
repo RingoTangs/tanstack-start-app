@@ -31,7 +31,9 @@ pnpm dev
 
 ## 项目结构
 
-- `src/components/ui` 和 `src/components/router` 分别存放通用控件和路由状态组件。
+- 基础控件放在 `src/components/ui/`，应用级共享组件放在 `src/components/`。页面私有组件就近定义，按实际复用需求新增分类目录。
+- 共享组件文件使用 PascalCase 命名和具名导出，测试文件与组件放在一起。
+- 路由状态组件使用 `Route` 前缀（如 `RoutePending`），页面组件使用 `Page` 后缀（如 `HomePage`）。路由文件名遵循 TanStack Router 约定。
 - `src/routes` 存放文件路由，路由测试放在此目录以外。
 - `src/queries` 存放加载器和组件共享的查询配置。
 - `src/context.ts` 和 `src/router.tsx` 创建 Query 客户端和路由。

@@ -31,7 +31,9 @@ Open <http://localhost:3000>. Development and local preview both default to port
 
 ## Project structure
 
-- `src/components/ui` and `src/components/router` contain reusable controls and navigation states.
+- Keep reusable UI controls in `src/components/ui/` and shared application components in `src/components/`. Define page-specific components alongside their page. Add subdirectories as reuse patterns emerge.
+- Use PascalCase filenames and named exports for shared components. Keep tests beside the components they cover.
+- Prefix route state components with `Route` (e.g. `RoutePending`) and suffix page components with `Page` (e.g. `HomePage`). Keep route filenames consistent with TanStack Router conventions.
 - `src/routes` contains file routes. Keep route tests outside this directory.
 - `src/queries` shares query options between loaders and components.
 - `src/context.ts` and `src/router.tsx` create the Query client and router.

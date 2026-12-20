@@ -1,8 +1,8 @@
 import { createRouter as createTanStackRouter } from '@tanstack/react-router'
 import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query'
-import { GeneralError } from '@/components/router/GeneralError'
-import { NotFound } from '@/components/router/NotFound'
-import { RouterPending } from '@/components/router/RouterPending'
+import { RouteError } from '@/components/RouteError'
+import { RouteNotFound } from '@/components/RouteNotFound'
+import { RoutePending } from '@/components/RoutePending'
 import { getContext } from './context'
 import { routeTree } from './routeTree.gen'
 
@@ -15,11 +15,11 @@ export function getRouter() {
     scrollRestoration: true,
     defaultPreload: 'intent',
     defaultPreloadStaleTime: 0,
-    defaultPendingComponent: RouterPending,
+    defaultPendingComponent: RoutePending,
     defaultPendingMs: 150,
     defaultPendingMinMs: 300,
-    defaultNotFoundComponent: NotFound,
-    defaultErrorComponent: GeneralError,
+    defaultNotFoundComponent: RouteNotFound,
+    defaultErrorComponent: RouteError,
   })
 
   setupRouterSsrQueryIntegration({ router, queryClient: context.queryClient })

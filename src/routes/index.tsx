@@ -3,9 +3,9 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { Button } from '@/components/ui/Button'
 
-export const Route = createFileRoute('/')({ component: Home })
+export const Route = createFileRoute('/')({ component: HomePage })
 
-function Home() {
+function HomePage() {
   const { theme, setTheme } = useTheme()
   const [count, setCount] = useState(0)
 
