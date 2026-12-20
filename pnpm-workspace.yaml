@@ -1,14 +1,11 @@
-minimumReleaseAgeExcludePrune: true
+minimumReleaseAge: 1440
 
 trustPolicy: no-downgrade
 
-trustPolicyExclude:
-  - semver@6.3.1
-
 shellEmulator: true
 
+strictDepBuilds: true
+
 overrides:
+  # @vitest/eslint-plugin 1.6.28 requires TypeScript 6.
   '@antfu/eslint-config@9.5.1>@vitest/eslint-plugin': 1.6.27
-allowBuilds:
-  esbuild: true
-  lightningcss: true

@@ -13,4 +13,16 @@ export default antfu({
   rules: {
     'react-refresh/only-export-components': 'off',
   },
-}).append(prettier)
+}).append(
+  {
+    files: ['pnpm-workspace.yaml'],
+    rules: {
+      // pnpm 10.24 does not support minimumReleaseAgeExcludePrune.
+      'pnpm/yaml-enforce-settings': [
+        'error',
+        { settings: { shellEmulator: true, trustPolicy: 'no-downgrade' } },
+      ],
+    },
+  },
+  prettier,
+)

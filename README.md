@@ -6,7 +6,7 @@ A starter built with TanStack Start, React, TypeScript, TanStack Query, and Tail
 
 ## Quick start
 
-Use Node.js **22.23.2** and pnpm **10.24.0**, as specified in [package.json](./package.json). The Node version is also recorded in `.nvmrc`.
+Use Node.js **22.23.5** and pnpm **10.24.0**, as specified in [package.json](./package.json). The Node version is also recorded in `.nvmrc`.
 
 ```sh
 pnpm install

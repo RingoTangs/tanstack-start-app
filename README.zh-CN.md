@@ -6,7 +6,7 @@
 
 ## 快速开始
 
-使用 [package.json](./package.json) 指定的 Node.js **22.23.2** 和 pnpm **10.24.0**。Node 版本也记录在 `.nvmrc` 中。
+使用 [package.json](./package.json) 指定的 Node.js **22.23.5** 和 pnpm **10.24.0**。Node 版本也记录在 `.nvmrc` 中。
 
 ```sh
 pnpm install
