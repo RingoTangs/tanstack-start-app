@@ -7,15 +7,7 @@
       "@/*": ["./src/*"]
     },
     "types": ["vite/client", "node"],
-    "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": false
+    "allowImportingTsExtensions": true
   },
-  "include": [
-    "src/**/*.ts",
-    "src/**/*.tsx",
-    "test/**/*.ts",
-    "test/**/*.tsx",
-    "vite.config.ts",
-    "vitest.config.ts"
-  ]
+  "include": ["src", "test", "vite.config.ts", "vitest.config.ts"]
 }
