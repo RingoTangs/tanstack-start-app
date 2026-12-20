@@ -1,7 +1,24 @@
-import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query'
+import {
+  queryOptions,
+  useQueryClient,
+  useSuspenseQuery,
+} from '@tanstack/react-query'
 import { createFileRoute, Link } from '@tanstack/react-router'
+import { createServerFn } from '@tanstack/react-start'
 import { Button } from '@/components/ui/Button'
-import { exampleOptions } from '@/queries/example'
+
+const getExample = createServerFn({ method: 'GET' }).handler(async () => {
+  await new Promise((resolve) => setTimeout(resolve, 300))
+  return {
+    message: 'Hello from the server',
+    generatedAt: new Date().toISOString(),
+    id: crypto.randomUUID(),
+  }
+})
+
+function exampleOptions() {
+  return queryOptions({ queryKey: ['example'], queryFn: () => getExample() })
+}
 
 export const Route = createFileRoute('/query')({
   head: () => ({ meta: [{ title: 'TanStack Query' }] }),

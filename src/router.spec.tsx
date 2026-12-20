@@ -4,7 +4,6 @@ import { ThemeProvider } from '@ringotangs/react-theme'
 import { createMemoryHistory, RouterProvider } from '@tanstack/react-router'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
-import { exampleOptions } from './queries/example'
 import { getRouter } from './router'
 
 // Exercise the actual router defaults and page routes without the SSR document shell.
@@ -18,25 +17,19 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
+const exampleKey = ['example'] as const
 const loadExample = vi.hoisted(() => vi.fn())
-vi.mock(import('./queries/example'), async (importOriginal) => {
-  const original = await importOriginal()
-  return {
-    ...original,
-    exampleOptions: () => ({
-      ...original.exampleOptions(),
-      queryFn: loadExample,
-    }),
-  }
-})
+vi.mock('@tanstack/react-start', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@tanstack/react-start')>()),
+  createServerFn: () => ({ handler: () => loadExample }),
+}))
 
 async function mount(path = '/') {
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
   const router = getRouter()
-  router.options.context.queryClient.setQueryDefaults(
-    exampleOptions().queryKey,
-    { retry: false },
-  )
+  router.options.context.queryClient.setQueryDefaults(exampleKey, {
+    retry: false,
+  })
   router.update({
     context: router.options.context,
     history: createMemoryHistory({ initialEntries: [path] }),
@@ -189,7 +182,7 @@ it('waits for new data when returning to a stale query', async () => {
     await router.navigate({ to: '/' })
   })
   const client = router.options.context.queryClient
-  client.setQueryData(exampleOptions().queryKey, (old) => old, {
+  client.setQueryData(exampleKey, (old) => old, {
     updatedAt: Date.now() - 31000,
   })
   await act(async () => {

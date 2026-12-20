@@ -26,7 +26,7 @@ Open <http://localhost:3000>. Development and local preview both default to port
 1. Create a repository with **Use this template**, then clone your copy.
 2. Update the name, description, author, homepage, repository and issue tracker in package.json. Review the license and retain applicable copyright notices.
 3. Set the title and language in `src/routes/__root.tsx` and brand colors in `src/styles/theme.css`.
-4. Replace the home page and remove unwanted example routes, links and corresponding tests. Remove `src/queries/example.ts` if you drop Query's example. Update the smoke checks to match your pages.
+4. Replace the home page and remove unwanted example routes, links and corresponding tests. Update the smoke checks to match your pages.
 5. Run `pnpm build` to regenerate the route tree, then `pnpm check` and `pnpm test:smoke`. Commit the generated tree with your routes.
 
 ## Project structure
@@ -35,7 +35,7 @@ Open <http://localhost:3000>. Development and local preview both default to port
 - Use PascalCase filenames and named exports for shared components. Keep tests beside the components they cover.
 - Prefix route state components with `Route` (e.g. `RoutePending`) and suffix page components with `Page` (e.g. `HomePage`). Keep route filenames consistent with TanStack Router conventions.
 - `src/routes` contains file routes. Keep route tests outside this directory.
-- `src/queries` shares query options between loaders and components.
+- Keep page-specific server functions and query options in the route file. Extract them when multiple routes need them.
 - `src/context.ts` and `src/router.tsx` create the Query client and router.
 - `src/styles` holds Tailwind and theme tokens. The root `test/` directory holds shared test setup and helpers.
 
@@ -71,7 +71,7 @@ Both timing examples disable link preloading. Run development or build after cha
 
 ## Data fetching
 
-Open `/query` to see a GET Server Function return a timestamp and request ID. The loader calls `queryClient.query` with shared `queryOptions`. The component reads the same cache via `useSuspenseQuery`. The router integration hydrates server data in the browser. Each SSR request gets its own QueryClient.
+Open [the `/query` example](./src/routes/query.tsx) to see a GET Server Function return a timestamp and request ID. The loader calls `queryClient.query` with shared `queryOptions`. The component reads the same cache via `useSuspenseQuery`. The router integration hydrates server data in the browser. Each SSR request gets its own QueryClient.
 
 Router preloads on navigation intent. Query reuses fresh data from SSR or preloading for 30 seconds without polling. Once stale, the next navigation to this route waits for fresh data. Refresh refetches immediately. Invalidate cache marks the query stale and refetches active observers. Neither action requires an external API.
 

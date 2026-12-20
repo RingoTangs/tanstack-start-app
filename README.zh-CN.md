@@ -26,7 +26,7 @@ pnpm dev
 1. 点击 **Use this template** 创建仓库，克隆自己的副本。
 2. 修改 package.json 中的名称、描述、作者、主页、仓库和问题反馈地址。检查许可证并保留适用的版权声明。
 3. 在 `src/routes/__root.tsx` 设置标题和语言，在 `src/styles/theme.css` 修改品牌色。
-4. 替换首页，移除不需要的示例路由、链接和对应测试。删除 Query 示例时一并移除 `src/queries/example.ts`。同步更新冒烟测试。
+4. 替换首页，移除不需要的示例路由、链接和对应测试。同步更新冒烟测试。
 5. 执行 `pnpm build` 生成路由树，再运行 `pnpm check` 和 `pnpm test:smoke`。将路由树与路由改动一起提交。
 
 ## 项目结构
@@ -35,7 +35,7 @@ pnpm dev
 - 共享组件文件使用 PascalCase 命名和具名导出，测试文件与组件放在一起。
 - 路由状态组件使用 `Route` 前缀（如 `RoutePending`），页面组件使用 `Page` 后缀（如 `HomePage`）。路由文件名遵循 TanStack Router 约定。
 - `src/routes` 存放文件路由，路由测试放在此目录以外。
-- `src/queries` 存放加载器和组件共享的查询配置。
+- 页面专用的 Server Function 和查询配置放在路由文件中，多个路由需要复用时再提取。
 - `src/context.ts` 和 `src/router.tsx` 创建 Query 客户端和路由。
 - `src/styles` 存放 Tailwind 和主题变量，根目录下的 `test/` 存放共享测试初始化逻辑和辅助工具。
 
@@ -71,7 +71,7 @@ pnpm dev
 
 ## 数据获取
 
-`/query` 使用 GET Server Function 返回时间戳和请求 ID。加载器通过共享的 `queryOptions` 调用 `queryClient.query`，组件通过 `useSuspenseQuery` 读取同一份缓存。路由集成负责将服务端数据水合到浏览器。每个 SSR 请求使用独立的 QueryClient。
+[`/query` 示例](./src/routes/query.tsx)使用 GET Server Function 返回时间戳和请求 ID。加载器通过共享的 `queryOptions` 调用 `queryClient.query`，组件通过 `useSuspenseQuery` 读取同一份缓存。路由集成负责将服务端数据水合到浏览器。每个 SSR 请求使用独立的 QueryClient。
 
 Router 在用户表现出导航意图时预加载。Query 在 30 秒新鲜期内复用 SSR 或预加载的数据，不会定时轮询。缓存过期后，再次进入此路由会等待新数据。Refresh 立即重新获取数据。Invalidate cache 将缓存标记为过期，并重新获取活跃查询的数据。示例无需外部 API。
 
