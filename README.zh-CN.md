@@ -34,6 +34,20 @@ pnpm clean:examples
 
 此命令将首页替换为 Hello World，删除三个示例路由、专用测试、示例文档和清理工作流，重新生成路由树并验证项目。成功后命令和脚本会自行移除。提交清理结果后即可继续开发。
 
+### 模板维护者
+
+空白模板 CI 任务只在原始仓库运行。使用模板创建项目时无需更新指纹。
+
+修改示例路由、测试、清理工作流或 README 标记段落后，请先检查改动。更新指纹意味着允许后续清理操作删除当前示例内容。
+
+```sh
+pnpm clean:examples --update-fingerprints
+pnpm clean:examples --dry-run
+pnpm check
+```
+
+检查差异后，将指纹和对应的示例改动一起提交。
+
 <!-- examples:end -->
 
 ## 使用模板

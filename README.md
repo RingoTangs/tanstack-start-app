@@ -34,6 +34,20 @@ pnpm clean:examples
 
 This replaces Home with Hello World, removes three example routes, their tests, example documentation and the cleanup workflow, regenerates routes and validates the app. The command removes itself on success. Commit the result before continuing.
 
+### Template maintainers
+
+The blank template CI job runs only in the original repository. In a derived project, skip the fingerprint update.
+
+After editing example routes, tests, the cleanup workflow or marked README sections, review the changes first. Updating fingerprints approves the current example content for deletion during future cleanups.
+
+```sh
+pnpm clean:examples --update-fingerprints
+pnpm clean:examples --dry-run
+pnpm check
+```
+
+Review the diff and commit the updated fingerprints together with the example changes.
+
 <!-- examples:end -->
 
 ## Using this template

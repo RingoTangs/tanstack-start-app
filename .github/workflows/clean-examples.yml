@@ -4,6 +4,7 @@ permissions:
   contents: read
 jobs:
   blank:
+    if: github.repository == 'RingoTangs/tanstack-start-app'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -14,6 +15,10 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Verify example fingerprints
+        run: |
+          pnpm clean:examples --update-fingerprints
+          git diff --exit-code -- scripts/clean-examples.mjs
       - run: pnpm clean:examples --dry-run && git diff --exit-code
       - run: pnpm clean:examples
       - name: Verify standalone project
