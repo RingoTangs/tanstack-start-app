@@ -1,10 +1,14 @@
-shellEmulator: true
+minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
 
+trustPolicyExclude:
+  - semver@6.3.1
+
+shellEmulator: true
+
+overrides:
+  '@antfu/eslint-config@9.5.1>@vitest/eslint-plugin': 1.6.27
 allowBuilds:
   esbuild: true
   lightningcss: true
-
-trustPolicyExclude:
-  - semver@6.3.1

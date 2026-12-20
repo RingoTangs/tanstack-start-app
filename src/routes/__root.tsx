@@ -41,7 +41,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* eslint-disable-next-line react-dom/no-dangerously-set-innerhtml -- Static bootstrap script with safely serialized configuration. */}
+        {/* eslint-disable-next-line react/dom-no-dangerously-set-innerhtml -- Static bootstrap script with safely serialized configuration. */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <HeadContent />
       </head>
