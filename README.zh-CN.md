@@ -35,7 +35,7 @@ pnpm dev
 - `src/routes` 存放文件路由，路由测试放在此目录以外。
 - `src/queries` 存放加载器和组件共享的查询配置。
 - `src/context.ts` 和 `src/router.tsx` 创建 Query 客户端和路由。
-- `src/styles` 存放 Tailwind 和主题变量，`src/test` 存放测试初始化逻辑。
+- `src/styles` 存放 Tailwind 和主题变量，根目录下的 `test/` 存放共享测试初始化逻辑和辅助工具。
 
 `@/*` 映射至 `src/*`。TypeScript 继承 `@ringotangs/tsconfig/react`。如需替换，先用 `pnpm exec tsc --showConfig` 查看生效配置，将需要的编译选项迁入 tsconfig.json，再移除预设包。
 
@@ -79,7 +79,7 @@ pnpm dev
 
 ## 测试
 
-Vitest 默认使用 Node 环境。DOM 测试文件首行添加 `// @vitest-environment jsdom`。共享初始化逻辑注册 jest-dom 断言，并在测试后清理挂载的组件。可通过 `pnpm test src/components/ui/Button.spec.tsx` 运行单个文件。
+Vitest 默认使用 Node 环境。DOM 测试文件首行添加 `// @vitest-environment jsdom`。单元测试与被测模块就近放置，路由测试放在 `src/routes` 之外。[DOM 测试初始化文件](./test/setup-dom.ts)注册 jest-dom 断言，并在测试后清理挂载的组件。可通过 `pnpm test src/components/ui/Button.spec.tsx` 运行单个文件。
 
 路由测试使用可控的 Query 数据源。冒烟测试启动真实服务，验证 SSR 页面、HTTP 404 和分块返回顺序。请先构建再执行。
 

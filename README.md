@@ -35,7 +35,7 @@ Open <http://localhost:3000>. Development and local preview both default to port
 - `src/routes` contains file routes. Keep route tests outside this directory.
 - `src/queries` shares query options between loaders and components.
 - `src/context.ts` and `src/router.tsx` create the Query client and router.
-- `src/styles` holds Tailwind and theme tokens. `src/test` holds shared test setup.
+- `src/styles` holds Tailwind and theme tokens. The root `test/` directory holds shared test setup and helpers.
 
 The `@/*` alias resolves to `src/*`. TypeScript extends `@ringotangs/tsconfig/react`. To replace it, review `pnpm exec tsc --showConfig`, move the required compiler options into tsconfig.json and remove the preset.
 
@@ -79,7 +79,7 @@ The default freshness window is 30 seconds. Refresh refetches immediately. Inval
 
 ## Testing
 
-Vitest runs in Node by default. Add `// @vitest-environment jsdom` above DOM tests. Shared setup registers jest-dom matchers and cleans up mounted components. Run one file with `pnpm test src/components/ui/Button.spec.tsx`.
+Vitest runs in Node by default. Add `// @vitest-environment jsdom` above DOM tests. Keep unit tests beside the modules they cover and route tests outside `src/routes`. [DOM test setup](./test/setup-dom.ts) registers jest-dom matchers and cleans up mounted components. Run one file with `pnpm test src/components/ui/Button.spec.tsx`.
 
 Router tests use a controlled Query data source. Smoke tests run the real server, check SSR pages and HTTP 404, and verify progressive streaming. Run them after building.
 
