@@ -21,12 +21,27 @@ pnpm dev
 
 访问 <http://localhost:3000>。开发与本地预览默认使用 3000 端口。
 
+<!-- examples:start -->
+
+## 一键清理示例
+
+在新项目中安装依赖后、修改示例之前执行。请先停止开发服务。
+
+```sh
+pnpm clean:examples --dry-run
+pnpm clean:examples
+```
+
+此命令将首页替换为 Hello World，删除三个示例路由、专用测试、示例文档和清理工作流，重新生成路由树并验证项目。成功后命令和脚本会自行移除。提交清理结果后即可继续开发。
+
+<!-- examples:end -->
+
 ## 使用模板
 
 1. 点击 **Use this template** 创建仓库，克隆自己的副本。
 2. 修改 package.json 中的名称、描述、作者、主页、仓库和问题反馈地址。检查许可证并保留适用的版权声明。
 3. 在 `src/routes/__root.tsx` 设置标题和语言，在 `src/styles/theme.css` 修改品牌色。
-4. 替换首页，移除不需要的示例路由、链接和对应测试。同步更新冒烟测试。
+4. 在 `src/routes/index.tsx` 开发首页。
 5. 执行 `pnpm build` 生成路由树，再运行 `pnpm check` 和 `pnpm test:smoke`。将路由树与路由改动一起提交。
 
 ## 项目结构
@@ -61,13 +76,17 @@ pnpm dev
 
 无需配置即可启动。本地变量放在 `.env.local`，仅在 `.env.example` 提交占位示例。`VITE_*` 变量视为公开信息。密钥仅在服务端代码中读取，避免通过加载器或接口返回浏览器。
 
-## 路由
+## 路由与数据获取
+
+修改路由后运行开发或构建命令，勿手动编辑 `src/routeTree.gen.ts`。每个 SSR 请求使用独立的 QueryClient，默认新鲜期为 30 秒。
+
+<!-- examples:start -->
+
+### 示例路由
 
 - `/` 演示计数器和主题选择。
 - `/pending` 等待加载器执行两秒。从首页点击进入，约 150 毫秒后显示全局加载状态，一旦显示至少保留 300 毫秒。
 - `/streaming` 将两个 Promise 交给独立的 Await 边界。在浏览器刷新，观察页面外壳、概览和动态分批返回。客户端导航则展示浏览器内的渐进渲染。
-
-两个时序示例的链接均关闭预加载。修改路由后运行开发或构建命令，勿手动编辑 `src/routeTree.gen.ts`。
 
 ## 数据获取
 
@@ -75,15 +94,17 @@ pnpm dev
 
 Router 在用户表现出导航意图时预加载。Query 在 30 秒新鲜期内复用 SSR 或预加载的数据，不会定时轮询。缓存过期后，再次进入此路由会等待新数据。Refresh 立即重新获取数据。Invalidate cache 将缓存标记为过期，并重新获取活跃查询的数据。示例无需外部 API。
 
+<!-- examples:end -->
+
 ## 主题
 
-`@ringotangs/react-theme` 在首次绘制前应用已保存的偏好。默认跟随系统，显式选择保存在 localStorage 的 `theme` 键，根元素通过 `dark` 类切换暗色模式。替换主题包时同步更新文档头脚本、Provider、首页选择器及测试包装组件。
+`@ringotangs/react-theme` 在首次绘制前应用已保存的偏好。默认跟随系统，显式选择保存在 localStorage 的 `theme` 键，根元素通过 `dark` 类切换暗色模式。替换主题包时同步更新文档头脚本、Provider、主题控件及测试包装组件。
 
 ## 测试
 
 Vitest 默认使用 Node 环境。DOM 测试文件首行添加 `// @vitest-environment jsdom`。单元测试与被测模块就近放置，路由测试放在 `src/routes` 之外。[DOM 测试初始化文件](./test/setup-dom.ts)注册 jest-dom 断言，并在测试后清理挂载的组件。可通过 `pnpm test src/components/ui/Button.spec.tsx` 运行单个文件。
 
-路由测试使用可控的 Query 数据源。冒烟测试启动真实服务，验证 SSR 页面、HTTP 404 和分块返回顺序。请先构建再执行。
+构建后运行冒烟测试，验证真实服务的首页 HTML 和 HTTP 404。
 
 ## 部署
 

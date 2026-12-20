@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
+import { existsSync } from 'node:fs'
 import { createServer } from 'node:net'
 import process from 'node:process'
 import { setTimeout as delay } from 'node:timers/promises'
@@ -37,24 +38,11 @@ function request(path) {
 async function check(path, status, content) {
   const response = await request(path)
   assert.equal(response.status, status, path)
-  assert.ok((await response.text()).includes(content), path)
-}
-async function stream() {
-  const response = await request('/streaming')
-  assert.equal(response.status, 200)
-  let html = ''
-  let shell = false
-  for await (const part of response.body.pipeThrough(new TextDecoderStream())) {
-    html += part
-    if (html.includes('Loading overview') && !html.includes('1,284'))
-      shell = true
-  }
-  assert.ok(shell, 'Expected placeholders before overview')
-  assert.ok(
-    html.includes('1,284') &&
-      html.indexOf('Order #1024 completed') > html.indexOf('1,284'),
-    'Expected overview before activity',
-  )
+  assert.match(response.headers.get('content-type') ?? '', /^text\/html/i)
+  const html = await response.text()
+  assert.match(html, /<html[\s>]/i)
+  assert.match(html, /<body[\s>]/i)
+  if (content) assert.ok(html.includes(content), path)
 }
 try {
   const deadline = Date.now() + 15000
@@ -68,13 +56,12 @@ try {
       await delay(100)
     }
   }
-  await Promise.all([
-    check('/', 200, 'Welcome to TanStack Start'),
-    check('/query', 200, 'Hello from the server'),
-    check('/pending', 200, 'Ready'),
-    check('/missing-page', 404, 'Page Not Found'),
-    stream(),
-  ])
+  await Promise.all([check('/', 200), check('/missing-page', 404)])
+  const extra = new URL('../test/examples/smoke.mjs', import.meta.url)
+  if (existsSync(extra)) {
+    const { checkExamples } = await import(extra.href)
+    await checkExamples({ request, check })
+  }
 } finally {
   server.kill()
   const timer = setTimeout(() => server.kill('SIGKILL'), 6000)

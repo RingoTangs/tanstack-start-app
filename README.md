@@ -21,12 +21,27 @@ pnpm dev
 
 Open <http://localhost:3000>. Development and local preview both default to port 3000.
 
+<!-- examples:start -->
+
+## Start with a blank app
+
+Run after installing dependencies in a fresh copy, before editing examples. Stop the dev server first.
+
+```sh
+pnpm clean:examples --dry-run
+pnpm clean:examples
+```
+
+This replaces Home with Hello World, removes three example routes, their tests, example documentation and the cleanup workflow, regenerates routes and validates the app. The command removes itself on success. Commit the result before continuing.
+
+<!-- examples:end -->
+
 ## Using this template
 
 1. Create a repository with **Use this template**, then clone your copy.
 2. Update the name, description, author, homepage, repository and issue tracker in package.json. Review the license and retain applicable copyright notices.
 3. Set the title and language in `src/routes/__root.tsx` and brand colors in `src/styles/theme.css`.
-4. Replace the home page and remove unwanted example routes, links and corresponding tests. Update the smoke checks to match your pages.
+4. Build your home page in `src/routes/index.tsx`.
 5. Run `pnpm build` to regenerate the route tree, then `pnpm check` and `pnpm test:smoke`. Commit the generated tree with your routes.
 
 ## Project structure
@@ -61,13 +76,17 @@ The `@/*` alias resolves to `src/*`. TypeScript extends `@ringotangs/tsconfig/re
 
 No environment variables are required. Keep local values in `.env.local`. Commit only placeholders in `.env.example`. Treat `VITE_*` values as public. Read secrets only in server code and keep them out of loader results and browser responses.
 
-## Routing
+## Routing and data fetching
+
+Run development or build after changing routes. Never edit `src/routeTree.gen.ts` manually. Each SSR request gets its own QueryClient with a 30-second freshness window.
+
+<!-- examples:start -->
+
+### Example routes
 
 - `/` demonstrates local state and theme selection.
 - `/pending` waits two seconds for its loader. Navigate from Home to see the global pending UI after 150 ms, visible for at least 300 ms once shown.
 - `/streaming` returns two promises to independent Await boundaries. Reload in a browser to see the shell, overview and activity arrive progressively. Client navigation demonstrates progressive rendering in the browser.
-
-Both timing examples disable link preloading. Run development or build after changing routes. Never edit `src/routeTree.gen.ts` manually.
 
 ## Data fetching
 
@@ -75,15 +94,17 @@ Open [the `/query` example](./src/routes/query.tsx) to see a GET Server Function
 
 Router preloads on navigation intent. Query reuses fresh data from SSR or preloading for 30 seconds without polling. Once stale, the next navigation to this route waits for fresh data. Refresh refetches immediately. Invalidate cache marks the query stale and refetches active observers. Neither action requires an external API.
 
+<!-- examples:end -->
+
 ## Theme
 
-`@ringotangs/react-theme` applies the stored preference before paint. The default is System. Explicit choices use localStorage key `theme` and the root `dark` class. To replace the package, update the head script, provider, home selector and test wrapper together.
+`@ringotangs/react-theme` applies the stored preference before paint. The default is System. Explicit choices use localStorage key `theme` and the root `dark` class. To replace the package, update the head script, provider, theme controls and test wrapper together.
 
 ## Testing
 
 Vitest runs in Node by default. Add `// @vitest-environment jsdom` above DOM tests. Keep unit tests beside the modules they cover and route tests outside `src/routes`. [DOM test setup](./test/setup-dom.ts) registers jest-dom matchers and cleans up mounted components. Run one file with `pnpm test src/components/ui/Button.spec.tsx`.
 
-Router tests use a controlled Query data source. Smoke tests run the real server, check SSR pages and HTTP 404, and verify progressive streaming. Run them after building.
+After building, run smoke tests to verify home page HTML and HTTP 404 on the production server.
 
 ## Deployment
 

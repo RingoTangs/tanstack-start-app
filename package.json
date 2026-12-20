@@ -30,6 +30,7 @@
     "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "scripts": {
+    "clean:examples": "node scripts/clean-examples.mjs",
     "dev": "vite dev",
     "build": "vite build",
     "start": "node .output/server/index.mjs",

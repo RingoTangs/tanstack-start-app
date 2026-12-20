@@ -1,0 +1,28 @@
+name: Blank template
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  blank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm clean:examples --dry-run && git diff --exit-code
+      - run: pnpm clean:examples
+      - name: Verify standalone project
+        run: |
+          test ! -e test/examples
+          test ! -e scripts/clean-examples.mjs
+          test "$(ls src/routes | sort | xargs)" = "__root.tsx index.tsx"
+          if grep -E 'clean:examples|/pending|/query|/streaming' package.json src/routeTree.gen.ts; then exit 1; fi
+          pnpm install --frozen-lockfile
+          pnpm check
+          pnpm build
+          pnpm test:smoke
