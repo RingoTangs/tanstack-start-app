@@ -1,4 +1,5 @@
 :root {
+  --link: #92400e;
   --background: #ffffff;
   --foreground: #262626;
   --card: #ffffff;
@@ -10,10 +11,10 @@
   --secondary: #f3f4f6;
   --secondary-foreground: #4b5563;
   --muted: #f9fafb;
-  --muted-foreground: #6b7280;
+  --muted-foreground: #606875;
   --accent: #fffbeb;
   --accent-foreground: #92400e;
-  --destructive: #ef4444;
+  --destructive: #b91c1c;
   --destructive-foreground: #ffffff;
   --border: #e5e7eb;
   --input: #e5e7eb;
@@ -56,6 +57,7 @@
 }
 
 .dark {
+  --link: #fbbf24;
   --background: #171717;
   --foreground: #e5e5e5;
   --card: #262626;
@@ -70,7 +72,7 @@
   --muted-foreground: #a3a3a3;
   --accent: #92400e;
   --accent-foreground: #fde68a;
-  --destructive: #ef4444;
+  --destructive: #b91c1c;
   --destructive-foreground: #ffffff;
   --border: #404040;
   --input: #404040;
@@ -111,6 +113,7 @@
 }
 
 @theme inline {
+  --color-link: var(--link);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);

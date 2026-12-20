@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PendingRouteImport } from './routes/pending'
+import { Route as QueryRouteImport } from './routes/query'
 import { Route as StreamingRouteImport } from './routes/streaming'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +24,11 @@ const PendingRoute = PendingRouteImport.update({
   path: '/pending',
   getParentRoute: () => rootRouteImport,
 } as any)
+const QueryRoute = QueryRouteImport.update({
+  id: '/query',
+  path: '/query',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StreamingRoute = StreamingRouteImport.update({
   id: '/streaming',
   path: '/streaming',
@@ -32,30 +38,34 @@ const StreamingRoute = StreamingRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/pending': typeof PendingRoute
+  '/query': typeof QueryRoute
   '/streaming': typeof StreamingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/pending': typeof PendingRoute
+  '/query': typeof QueryRoute
   '/streaming': typeof StreamingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/pending': typeof PendingRoute
+  '/query': typeof QueryRoute
   '/streaming': typeof StreamingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/pending' | '/streaming'
+  fullPaths: '/' | '/pending' | '/query' | '/streaming'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/pending' | '/streaming'
-  id: '__root__' | '/' | '/pending' | '/streaming'
+  to: '/' | '/pending' | '/query' | '/streaming'
+  id: '__root__' | '/' | '/pending' | '/query' | '/streaming'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PendingRoute: typeof PendingRoute
+  QueryRoute: typeof QueryRoute
   StreamingRoute: typeof StreamingRoute
 }
 
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PendingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/query': {
+      id: '/query'
+      path: '/query'
+      fullPath: '/query'
+      preLoaderRoute: typeof QueryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/streaming': {
       id: '/streaming'
       path: '/streaming'
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PendingRoute: PendingRoute,
+  QueryRoute: QueryRoute,
   StreamingRoute: StreamingRoute,
 }
 export const routeTree = rootRouteImport

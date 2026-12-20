@@ -1,13 +1,11 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { Button } from './Button'
 
-afterEach(cleanup)
-
-describe('通用按钮', () => {
-  it('默认使用 button 类型，并允许显式设置 submit', () => {
+describe('button', () => {
+  it('defaults to button and supports submit', () => {
     render(
       <>
         <Button>Default</Button>
@@ -25,7 +23,7 @@ describe('通用按钮', () => {
     )
   })
 
-  it('透传原生事件和禁用状态', async () => {
+  it('respects disabled state', async () => {
     const onClick = vi.fn()
     const user = userEvent.setup()
     render(
@@ -44,7 +42,7 @@ describe('通用按钮', () => {
     expect(screen.getByRole('button', { name: 'Disabled' })).toBeDisabled()
   })
 
-  it('合并自定义样式并透传 ref', () => {
+  it('merges styles and forwards refs', () => {
     let buttonRef: HTMLButtonElement | null = null
     render(
       <Button

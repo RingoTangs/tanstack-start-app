@@ -5,30 +5,28 @@ function resolveAfter<T>(ms: number, data: T): Promise<T> {
 }
 
 export const Route = createFileRoute('/streaming')({
-  head: () => ({ meta: [{ title: 'Streaming SSR 示例' }] }),
+  head: () => ({ meta: [{ title: 'Streaming SSR' }] }),
   loader: () => {
-    // 同时启动两个任务，保留未完成的 Promise，让页面外壳先返回。
-    // 不要在这里 await 它们或使用 Promise.all，否则会阻塞整页。
     const overview = resolveAfter(1_200, [
-      { label: '今日访问', value: '1,284' },
-      { label: '新增用户', value: '36' },
-      { label: '完成订单', value: '92' },
+      { label: 'Visits today', value: '1,284' },
+      { label: 'New members', value: '36' },
+      { label: 'Orders', value: '92' },
     ])
     const activity = resolveAfter(3_000, [
       {
         id: 'order',
-        title: '订单 #1024 已完成',
-        detail: '来自上海的用户完成了一笔订单。',
+        title: 'Order #1024 completed',
+        detail: 'A customer in Shanghai completed an order.',
       },
       {
         id: 'member',
-        title: '新成员加入工作区',
-        detail: '团队迎来了今天的第 36 位新成员。',
+        title: 'Member joined',
+        detail: 'The team welcomed its 36th member today.',
       },
       {
         id: 'report',
-        title: '日报已生成',
-        detail: '今日访问和订单数据已完成汇总。',
+        title: 'Report ready',
+        detail: 'Visit and order totals are ready.',
       },
     ])
 
@@ -61,20 +59,18 @@ function StreamingPage() {
             to="/"
             className="text-muted-foreground text-sm underline underline-offset-4"
           >
-            ← 返回首页
+            ← Home
           </Link>
-          <h1 className="text-3xl font-bold tracking-tight">
-            Streaming SSR 示例
-          </h1>
+          <h1 className="text-3xl font-bold tracking-tight">Streaming SSR</h1>
           <p className="text-muted-foreground max-w-3xl leading-relaxed">
-            页面标题和占位先显示，统计概览约 1.2 秒后出现，最近动态约 3
-            秒后出现。 两个任务同时开始，各自完成时独立显示内容。
+            The shell arrives first. Overview and activity arrive after about
+            1.2 and 3 seconds. Each section loads independently.
           </p>
           <a
             href="/streaming"
-            className="text-primary inline-block text-sm underline underline-offset-4"
+            className="text-link inline-block text-sm underline underline-offset-4"
           >
-            完整刷新，重新观察流式响应
+            Reload to watch the stream
           </a>
         </header>
 
@@ -85,15 +81,15 @@ function StreamingPage() {
           >
             <div className="mb-6 flex items-center justify-between gap-4">
               <h2 id="overview-heading" className="text-lg font-semibold">
-                统计概览
+                Overview
               </h2>
               <span className="bg-muted text-muted-foreground rounded-full px-3 py-1 text-xs">
-                约 1.2 秒
+                1.2 seconds
               </span>
             </div>
             <Await
               promise={overview}
-              fallback={<LoadingSection label="正在加载统计概览…" />}
+              fallback={<LoadingSection label="Loading overview…" />}
             >
               {(stats) => (
                 <dl className="min-h-48 space-y-5">
@@ -121,15 +117,15 @@ function StreamingPage() {
           >
             <div className="mb-6 flex items-center justify-between gap-4">
               <h2 id="activity-heading" className="text-lg font-semibold">
-                最近动态
+                Recent activity
               </h2>
               <span className="bg-muted text-muted-foreground rounded-full px-3 py-1 text-xs">
-                约 3 秒
+                3 seconds
               </span>
             </div>
             <Await
               promise={activity}
-              fallback={<LoadingSection label="正在加载最近动态…" />}
+              fallback={<LoadingSection label="Loading activity…" />}
             >
               {(events) => (
                 <ul className="min-h-48 space-y-5">
@@ -148,15 +144,17 @@ function StreamingPage() {
         </div>
 
         <aside className="bg-muted text-muted-foreground rounded-xl p-6 text-sm leading-relaxed">
-          <h2 className="text-foreground mb-2 font-semibold">如何观察</h2>
+          <h2 className="text-foreground mb-2 font-semibold">
+            How to observe streaming
+          </h2>
           <p>
-            直接访问或完整刷新此页，可观察服务端 HTML 分块返回；从首页链接进入，
-            则是客户端导航中的渐进加载。这里的延迟和数据均为本地模拟。
+            Reload to see HTML arrive in chunks. Client navigation loads the
+            same data in the browser. Each Await boundary has its own
+            placeholder.
           </p>
           <p className="mt-2">
-            局部占位由 Await 的 Suspense 边界控制，不需要等待全局 RouterPending
-            显示。 在开发者工具的 Network 中查看本次文档请求，可观察响应持续约 3
-            秒。
+            Inspect the document request in the Network panel to see the
+            response finish after about three seconds.
           </p>
         </aside>
       </div>

@@ -33,7 +33,11 @@ concurrency:
 jobs:
   # 定义一个名为 check 的 Job
   check:
-    name: Check
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [default, 24.x, 26.x]
+    name: Check (${{ matrix.node }})
     # 使用 GitHub 提供的最新版 Ubuntu Runner
     runs-on: ubuntu-latest
 
@@ -56,7 +60,8 @@ jobs:
         uses: actions/setup-node@v7
         with:
           # 与本地开发环境共用同一版本声明
-          node-version-file: .nvmrc
+          node-version-file: ${{ matrix.node == 'default' && '.nvmrc' || '' }}
+          node-version: ${{ matrix.node != 'default' && matrix.node || '' }}
 
           # 启用 pnpm 依赖缓存，加快后续 CI 的依赖安装速度
           cache: pnpm
@@ -72,8 +77,19 @@ jobs:
 
       # 先验证代码质量，依次执行 lint、格式、类型检查和测试
       - name: Check
+        if: matrix.node == 'default'
         run: pnpm check
+
+      - name: Test
+        if: matrix.node != 'default'
+        run: pnpm test
 
       # 检查通过后，验证客户端和 SSR 服务端的生产构建
       - name: Build
         run: pnpm build
+
+      - name: Verify generated route tree
+        run: git diff --exit-code -- src/routeTree.gen.ts
+
+      - name: Smoke test
+        run: pnpm test:smoke

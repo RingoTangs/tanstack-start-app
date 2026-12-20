@@ -1,19 +1,8 @@
 @import 'tailwindcss';
-@import 'tw-animate-css';
 @import './theme.css';
 
-@custom-variant dark (&: is(.dark *));
-
-* {
-  box-sizing: border-box;
-}
-
-html,
-body,
-#app {
-  min-height: 100%;
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
 body {
-  margin: 0;
+  @apply bg-background text-foreground min-h-svh;
 }

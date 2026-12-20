@@ -10,32 +10,6 @@
     "source.organizeImports": "never"
   },
 
-  // Enable eslint for all supported languages
-  "eslint.validate": [
-    "javascript",
-    "javascriptreact",
-    "typescript",
-    "typescriptreact",
-    "vue",
-    "html",
-    "markdown",
-    "json",
-    "json5",
-    "jsonc",
-    "yaml",
-    "toml",
-    "xml",
-    "gql",
-    "graphql",
-    "astro",
-    "svelte",
-    "css",
-    "less",
-    "scss",
-    "pcss",
-    "postcss"
-  ],
-
   // tailwindcss
   "tailwindCSS.classFunctions": ["cva", "cn", "cx"],
   "tailwindCSS.lint.suggestCanonicalClasses": "ignore",
